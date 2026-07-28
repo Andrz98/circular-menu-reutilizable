@@ -39,15 +39,6 @@ export function MenuItemButton({
     transitionDelay: isOpen ? `${index * 45}ms` : `${(totalItems - index) * 20}ms`,
   } as CSSProperties
 
-  const tooltipPosition =
-    angle === -90
-      ? '-top-9 left-1/2 -translate-x-1/2'
-      : angle === 90
-        ? '-bottom-9 left-1/2 -translate-x-1/2'
-        : angle > -90 && angle < 90
-          ? 'left-[calc(100%+10px)]'
-          : 'right-[calc(100%+10px)]'
-
   /**
    * Notifica la selección del elemento actual.
    *
@@ -89,7 +80,7 @@ export function MenuItemButton({
         <Icon name={item.icon} />
       </span>
       <span
-        className={`pointer-events-none absolute hidden rounded-full bg-[#111B22] px-3 py-1.5 text-[9px] font-black uppercase tracking-[0.13em] whitespace-nowrap text-white shadow-lg transition-all duration-300 sm:block ${tooltipPosition} ${
+        className={`pointer-events-none absolute -bottom-9 left-1/2 hidden -translate-x-1/2 rounded-full bg-[#111B22] px-3 py-1.5 text-[9px] font-black uppercase tracking-[0.13em] whitespace-nowrap text-white shadow-lg transition-all duration-300 sm:block ${
           isActive
             ? 'opacity-100'
             : 'translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100'
