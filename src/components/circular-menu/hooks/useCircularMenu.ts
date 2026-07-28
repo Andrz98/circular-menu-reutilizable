@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type RefObject,
+} from 'react'
 import type { MenuButtonClickHandler, MenuItem, MenuPosition } from '../types/menu'
 
 /**
@@ -7,11 +13,13 @@ import type { MenuButtonClickHandler, MenuItem, MenuPosition } from '../types/me
  * @export
  * @param {MenuItem[]} menuItems Elementos configurados por la aplicación.
  * @param {MenuButtonClickHandler} onButtonClick Callback opcional de selección.
+ * @param {RefObject<HTMLElement | null>} activationRef Zona de activación opcional.
  * @return {*} Estado y controladores necesarios para renderizar el organismo.
  */
 export function useCircularMenu(
   menuItems: MenuItem[],
   onButtonClick?: MenuButtonClickHandler,
+  activationRef?: RefObject<HTMLElement | null>,
 ) {
   const [isOpen, setIsOpen] = useState(false)
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -52,6 +60,8 @@ export function useCircularMenu(
   }
 
   useEffect(() => {
+    if (menuItems.length === 0) return undefined
+
     /**
      * Gestiona Escape y las teclas estándar de menú contextual.
      *
@@ -108,9 +118,11 @@ export function useCircularMenu(
       openMenu()
     }
 
+    const contextTarget: EventTarget = activationRef?.current ?? document
+
     window.addEventListener('keydown', handleDocumentKeyDown)
     document.addEventListener('pointerdown', handlePointerDown)
-    document.addEventListener('contextmenu', handleDocumentContextMenu)
+    contextTarget.addEventListener('contextmenu', handleDocumentContextMenu as EventListener)
 
     /**
      * Elimina todos los listeners globales registrados por el organismo.
@@ -120,11 +132,11 @@ export function useCircularMenu(
     const removeDocumentListeners = () => {
       window.removeEventListener('keydown', handleDocumentKeyDown)
       document.removeEventListener('pointerdown', handlePointerDown)
-      document.removeEventListener('contextmenu', handleDocumentContextMenu)
+      contextTarget.removeEventListener('contextmenu', handleDocumentContextMenu as EventListener)
     }
 
     return removeDocumentListeners
-  }, [isOpen, menuItems.length])
+  }, [activationRef, isOpen, menuItems.length])
 
   /**
    * Registra la opción activa y notifica a la aplicación consumidora.

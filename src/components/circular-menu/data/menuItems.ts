@@ -41,10 +41,12 @@ export function createMenuItems(
   buttonIcons: IconName[] = DEFAULT_BUTTON_ICONS,
 ): MenuItem[] {
   const items: MenuItem[] = []
+  const colorPalette = buttonColors.length > 0 ? buttonColors : DEFAULT_BUTTON_COLORS
+  const iconPalette = buttonIcons.length > 0 ? buttonIcons : DEFAULT_BUTTON_ICONS
 
   for (let index = 0; index < nameButton.length; index += 1) {
-    const color = buttonColors[index % buttonColors.length] ?? DEFAULT_BUTTON_COLORS[0]
-    const icon = buttonIcons[index % buttonIcons.length] ?? DEFAULT_BUTTON_ICONS[0]
+    const color = colorPalette[index % colorPalette.length]
+    const icon = iconPalette[index % iconPalette.length]
 
     items.push({
       id: `circular-menu-item-${index}`,

@@ -10,14 +10,16 @@ import { CircularMenu } from './CircularMenu'
  * @param {ContextualCircularMenuProps} props Configuración proporcionada por la app.
  * @return {*} Overlay autónomo del menú circular.
  */
-export function OrbitalExperience({
+export function ContextualCircularMenu({
   nameButton,
   buttonColors,
   buttonIcons,
   onButtonClick,
+  activationRef,
+  zIndex = 1000,
 }: ContextualCircularMenuProps) {
   const menuItems = createMenuItems(nameButton, buttonColors, buttonIcons)
-  const menu = useCircularMenu(menuItems, onButtonClick)
+  const menu = useCircularMenu(menuItems, onButtonClick, activationRef)
 
   return (
     <>
@@ -28,6 +30,7 @@ export function OrbitalExperience({
         menuItems={menuItems}
         menuRef={menu.menuRef}
         position={menu.position}
+        zIndex={zIndex}
         onItemKeyDown={menu.handleItemKeyDown}
         onSelect={menu.selectItem}
       />

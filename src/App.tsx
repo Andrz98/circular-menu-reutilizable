@@ -1,4 +1,4 @@
-import { ContextualCircularMenu } from './components/circular-menu/organisms'
+import { ContextualCircularMenu } from './components/circular-menu'
 
 /**
  * Nombres definidos por la aplicación consumidora.
