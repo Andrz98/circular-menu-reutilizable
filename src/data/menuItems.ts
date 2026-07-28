@@ -1,0 +1,58 @@
+import type { MenuItem } from '../types/menu'
+
+export const menuItems: MenuItem[] = [
+  {
+    id: 'inicio',
+    label: 'Inicio',
+    eyebrow: '01 / Punto de partida',
+    title: 'Una experiencia que empieza en el centro.',
+    description: 'Vuelve a la vista principal y descubre el sistema de navegación orbital.',
+    accent: '#ff633f',
+    icon: 'home',
+  },
+  {
+    id: 'estudio',
+    label: 'Estudio',
+    eyebrow: '02 / Quiénes somos',
+    title: 'Ideas con intención, diseño con carácter.',
+    description: 'Conoce el equipo, nuestra manera de pensar y lo que nos mueve cada día.',
+    accent: '#f6c445',
+    icon: 'profile',
+  },
+  {
+    id: 'proyectos',
+    label: 'Proyectos',
+    eyebrow: '03 / Trabajo seleccionado',
+    title: 'Proyectos que no pasan desapercibidos.',
+    description: 'Una selección de identidades, productos digitales y experiencias memorables.',
+    accent: '#7686ff',
+    icon: 'projects',
+  },
+  {
+    id: 'servicios',
+    label: 'Servicios',
+    eyebrow: '04 / Lo que hacemos',
+    title: 'Estrategia, diseño y código en una misma órbita.',
+    description: 'Del concepto al lanzamiento: construimos sistemas de marca y productos digitales.',
+    accent: '#6ccf9b',
+    icon: 'services',
+  },
+  {
+    id: 'archivo',
+    label: 'Archivo',
+    eyebrow: '05 / Ideas en proceso',
+    title: 'El lugar donde guardamos la curiosidad.',
+    description: 'Notas, experimentos y referencias que alimentan nuestro proceso creativo.',
+    accent: '#e58cff',
+    icon: 'archive',
+  },
+  {
+    id: 'contacto',
+    label: 'Contacto',
+    eyebrow: '06 / Hablemos',
+    title: 'Tu próxima gran idea puede empezar aquí.',
+    description: 'Cuéntanos qué tienes en mente. Respondemos con café, criterio y buenas preguntas.',
+    accent: '#ff8e7a',
+    icon: 'contact',
+  },
+]
