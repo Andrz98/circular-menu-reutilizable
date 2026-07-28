@@ -1,7 +1,7 @@
-import { OrbitalExperience } from './components/organisms/OrbitalExperience'
+import { ContextualCircularMenu } from './components/organisms'
 
 function App() {
-  return <OrbitalExperience />
+  return <ContextualCircularMenu />
 }
 
 export default App
