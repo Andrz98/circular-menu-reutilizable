@@ -9,13 +9,13 @@ export function OrbitalExperience() {
       <section className="grid place-items-center" aria-label="Experiencia de navegación circular">
         <CircularMenu
           activeId={menu.activeId}
-          activeItem={menu.activeItem}
           isOpen={menu.isOpen}
           itemRefs={menu.itemRefs}
-          menuButtonRef={menu.menuButtonRef}
+          menuRef={menu.menuRef}
+          onContextMenu={menu.handleContextMenu}
           onItemKeyDown={menu.handleItemKeyDown}
           onSelect={menu.selectItem}
-          onToggle={menu.toggleMenu}
+          onTriggerKeyDown={menu.handleTriggerKeyDown}
         />
       </section>
 

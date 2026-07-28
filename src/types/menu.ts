@@ -9,9 +9,6 @@ export type IconName =
 export type MenuItem = {
   id: string
   label: string
-  eyebrow: string
-  title: string
-  description: string
   accent: string
   icon: IconName
 }

@@ -1,32 +1,63 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { menuItems } from '../data/menuItems'
 import type { MenuItem } from '../types/menu'
 
 export function useCircularMenu() {
-  const [isOpen, setIsOpen] = useState(true)
-  const [activeId, setActiveId] = useState('proyectos')
+  const [isOpen, setIsOpen] = useState(false)
+  const [activeId, setActiveId] = useState<string | null>(null)
   const [announcement, setAnnouncement] = useState('')
-  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([])
 
-  const activeItem = menuItems.find((item) => item.id === activeId) ?? menuItems[0]
+  const closeMenu = () => {
+    setIsOpen(false)
+    setAnnouncement('Menú cerrado')
+  }
+
+  const openMenu = () => {
+    setIsOpen(true)
+    setAnnouncement('Menú abierto')
+    window.setTimeout(() => itemRefs.current[0]?.focus(), 140)
+  }
 
   useEffect(() => {
     const handleEscape = (event: globalThis.KeyboardEvent) => {
       if (event.key === 'Escape' && isOpen) {
-        setIsOpen(false)
-        setAnnouncement('Menú cerrado')
-        menuButtonRef.current?.focus()
+        closeMenu()
+        menuRef.current?.focus()
+      }
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (isOpen && menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        closeMenu()
       }
     }
 
     window.addEventListener('keydown', handleEscape)
-    return () => window.removeEventListener('keydown', handleEscape)
+    document.addEventListener('pointerdown', handlePointerDown)
+    return () => {
+      window.removeEventListener('keydown', handleEscape)
+      document.removeEventListener('pointerdown', handlePointerDown)
+    }
   }, [isOpen])
+
+  const handleContextMenu = (event: MouseEvent<HTMLDivElement>) => {
+    event.preventDefault()
+    if (!isOpen) openMenu()
+  }
+
+  const handleTriggerKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const isContextMenuKey = event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')
+    if (isContextMenuKey) {
+      event.preventDefault()
+      if (!isOpen) openMenu()
+    }
+  }
 
   const selectItem = (item: MenuItem) => {
     setActiveId(item.id)
-    setAnnouncement(`${item.label}: ${item.title}`)
+    setAnnouncement(`${item.label} seleccionado`)
   }
 
   const handleItemKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -44,23 +75,15 @@ export function useCircularMenu() {
     }
   }
 
-  const toggleMenu = () => {
-    setIsOpen((open) => {
-      const next = !open
-      setAnnouncement(next ? 'Menú abierto' : 'Menú cerrado')
-      return next
-    })
-  }
-
   return {
     activeId,
-    activeItem,
     announcement,
+    handleContextMenu,
     handleItemKeyDown,
+    handleTriggerKeyDown,
     isOpen,
     itemRefs,
-    menuButtonRef,
+    menuRef,
     selectItem,
-    toggleMenu,
   }
 }
