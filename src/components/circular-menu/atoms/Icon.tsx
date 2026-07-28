@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { IconName } from '../../types/menu'
+import type { IconName } from '../types/menu'
 
 const paths: Record<IconName, ReactNode> = {
   home: (
@@ -47,6 +47,13 @@ type IconProps = {
   className?: string
 }
 
+/**
+ * Renderiza el icono asignado a una opción del menú.
+ *
+ * @export
+ * @param {IconProps} props Nombre del icono y clases opcionales.
+ * @return {*} Icono SVG decorativo.
+ */
 export function Icon({ name, className = 'size-5' }: IconProps) {
   return (
     <svg

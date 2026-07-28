@@ -1,5 +1,5 @@
 import type { CSSProperties, KeyboardEvent } from 'react'
-import type { MenuItem } from '../../types/menu'
+import type { MenuItem } from '../types/menu'
 import { Icon } from '../atoms/Icon'
 
 type MenuItemButtonProps = {
@@ -13,6 +13,13 @@ type MenuItemButtonProps = {
   onKeyDown: (event: KeyboardEvent<HTMLButtonElement>, index: number) => void
 }
 
+/**
+ * Renderiza una opción y calcula su posición dentro de la órbita.
+ *
+ * @export
+ * @param {MenuItemButtonProps} props Propiedades visuales e interactivas.
+ * @return {*} Botón accesible del menú circular.
+ */
 export function MenuItemButton({
   item,
   index,
@@ -41,6 +48,25 @@ export function MenuItemButton({
           ? 'left-[calc(100%+10px)]'
           : 'right-[calc(100%+10px)]'
 
+  /**
+   * Notifica la selección del elemento actual.
+   *
+   * @return {void}
+   */
+  const handleClick = () => {
+    onSelect(item)
+  }
+
+  /**
+   * Propaga el teclado junto con el índice orbital.
+   *
+   * @param {KeyboardEvent<HTMLButtonElement>} event Evento de teclado.
+   * @return {void}
+   */
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    onKeyDown(event, index)
+  }
+
   return (
     <button
       ref={setRef}
@@ -48,10 +74,10 @@ export function MenuItemButton({
       tabIndex={isOpen ? 0 : -1}
       aria-label={item.label}
       aria-pressed={isActive}
-      onClick={() => onSelect(item)}
-      onKeyDown={(event) => onKeyDown(event, index)}
+      onClick={handleClick}
+      onKeyDown={handleKeyDown}
       style={style}
-      className={`group absolute left-1/2 top-1/2 z-10 grid size-[54px] place-items-center rounded-full border text-[#18242D] shadow-[0_14px_34px_rgba(9,17,23,.3)] transition-[transform,opacity,background-color,color,border-color] duration-700 ease-[cubic-bezier(.16,1,.3,1)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--item-accent)] sm:size-[68px] ${
+      className={`group absolute left-1/2 top-1/2 z-10 grid size-[54px] place-items-center rounded-full border text-[#18242D] transition-[transform,opacity,background-color,color,border-color] duration-700 ease-[cubic-bezier(.16,1,.3,1)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--item-accent)] sm:size-[68px] ${
         isOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
       } ${
         isActive
