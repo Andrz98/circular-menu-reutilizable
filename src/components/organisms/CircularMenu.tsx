@@ -1,6 +1,6 @@
-import type { KeyboardEvent, MouseEvent, RefObject } from 'react'
+import type { CSSProperties, KeyboardEvent, RefObject } from 'react'
 import { menuItems } from '../../data/menuItems'
-import type { MenuItem } from '../../types/menu'
+import type { MenuItem, MenuPosition } from '../../types/menu'
 import { MenuItemButton } from '../molecules/MenuItemButton'
 
 type CircularMenuProps = {
@@ -8,10 +8,9 @@ type CircularMenuProps = {
   isOpen: boolean
   itemRefs: RefObject<Array<HTMLButtonElement | null>>
   menuRef: RefObject<HTMLDivElement | null>
-  onContextMenu: (event: MouseEvent<HTMLDivElement>) => void
+  position: MenuPosition
   onItemKeyDown: (event: KeyboardEvent<HTMLButtonElement>, index: number) => void
   onSelect: (item: MenuItem) => void
-  onTriggerKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void
 }
 
 export function CircularMenu({
@@ -19,20 +18,17 @@ export function CircularMenu({
   isOpen,
   itemRefs,
   menuRef,
-  onContextMenu,
+  position,
   onItemKeyDown,
   onSelect,
-  onTriggerKeyDown,
 }: CircularMenuProps) {
   return (
     <div
       ref={menuRef}
-      tabIndex={isOpen ? -1 : 0}
+      style={{ left: position.x, top: position.y } as CSSProperties}
       role="region"
-      aria-label="Área de activación del menú. Haz clic derecho para abrirlo"
-      onContextMenu={onContextMenu}
-      onKeyDown={onTriggerKeyDown}
-      className="relative flex min-h-[440px] min-w-[320px] items-center justify-center outline-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#ff633f] sm:min-h-[560px] sm:min-w-[560px]"
+      aria-label="Menú circular"
+      className="pointer-events-none fixed z-50 flex min-h-[440px] min-w-[320px] -translate-x-1/2 -translate-y-1/2 items-center justify-center sm:min-h-[560px] sm:min-w-[560px]"
     >
       <div className={`pointer-events-none absolute left-1/2 top-1/2 size-[min(91vw,590px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/8 transition-all duration-700 ${isOpen ? 'scale-100 opacity-100' : 'scale-75 opacity-0'}`} />
       <div className={`pointer-events-none absolute left-1/2 top-1/2 size-[min(75vw,470px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/10 transition-all duration-700 [animation:spin_40s_linear_infinite] ${isOpen ? 'scale-100 opacity-100' : 'scale-75 opacity-0'}`} />
@@ -43,8 +39,8 @@ export function CircularMenu({
         aria-label="Menú principal circular"
       >
         <div
-          className={`pointer-events-none absolute left-1/2 top-1/2 size-[65%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#18242D] shadow-[0_32px_90px_rgba(9,17,23,0.42)] transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${
-            isOpen ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
+          className={`absolute left-1/2 top-1/2 size-[65%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#18242D] shadow-[0_32px_90px_rgba(9,17,23,0.42)] transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${
+            isOpen ? 'pointer-events-auto scale-100 opacity-100' : 'pointer-events-none scale-0 opacity-0'
           }`}
           aria-hidden="true"
         >
@@ -71,7 +67,9 @@ export function CircularMenu({
         </div>
 
         <div
-          className="pointer-events-none absolute left-1/2 top-1/2 z-20 grid size-[72px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[5px] border-[#18242D] bg-[#ff633f] text-center text-[9px] font-black uppercase leading-[1.1] tracking-[0.14em] text-[#18242D] shadow-[0_0_0_1px_rgba(255,255,255,.16),0_14px_30px_rgba(9,17,23,.4)] sm:size-[86px]"
+          className={`absolute left-1/2 top-1/2 z-20 grid size-[72px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[5px] border-[#18242D] bg-[#ff633f] text-center text-[9px] font-black uppercase leading-[1.1] tracking-[0.14em] text-[#18242D] shadow-[0_0_0_1px_rgba(255,255,255,.16),0_14px_30px_rgba(9,17,23,.4)] transition-all duration-500 sm:size-[86px] ${
+            isOpen ? 'pointer-events-auto scale-100 opacity-100' : 'pointer-events-none scale-50 opacity-0'
+          }`}
           aria-hidden="true"
         >
           Clic derecho

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { menuItems } from '../data/menuItems'
-import type { MenuItem } from '../types/menu'
+import type { MenuItem, MenuPosition } from '../types/menu'
 
 export function useCircularMenu() {
   const [isOpen, setIsOpen] = useState(false)
   const [activeId, setActiveId] = useState<string | null>(null)
+  const [position, setPosition] = useState<MenuPosition>({ x: 0, y: 0 })
   const [announcement, setAnnouncement] = useState('')
   const menuRef = useRef<HTMLDivElement>(null)
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([])
@@ -42,16 +43,32 @@ export function useCircularMenu() {
     }
   }, [isOpen])
 
-  const handleContextMenu = (event: MouseEvent<HTMLDivElement>) => {
+  const handleContextMenu = (event: MouseEvent<HTMLElement>) => {
     event.preventDefault()
-    if (!isOpen) openMenu()
+
+    if (isOpen && menuRef.current?.contains(event.target as Node)) {
+      return
+    }
+
+    setPosition({ x: event.clientX, y: event.clientY })
+
+    if (isOpen) {
+      setIsOpen(false)
+      window.requestAnimationFrame(openMenu)
+      return
+    }
+
+    openMenu()
   }
 
-  const handleTriggerKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+  const handleTriggerKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     const isContextMenuKey = event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')
     if (isContextMenuKey) {
       event.preventDefault()
-      if (!isOpen) openMenu()
+      if (!isOpen) {
+        setPosition({ x: window.innerWidth / 2, y: window.innerHeight / 2 })
+        openMenu()
+      }
     }
   }
 
@@ -84,6 +101,7 @@ export function useCircularMenu() {
     isOpen,
     itemRefs,
     menuRef,
+    position,
     selectItem,
   }
 }

@@ -12,3 +12,8 @@ export type MenuItem = {
   accent: string
   icon: IconName
 }
+
+export type MenuPosition = {
+  x: number
+  y: number
+}

@@ -52,7 +52,7 @@ export function MenuItemButton({
       onKeyDown={(event) => onKeyDown(event, index)}
       style={style}
       className={`group absolute left-1/2 top-1/2 z-10 grid size-[54px] place-items-center rounded-full border text-[#18242D] shadow-[0_14px_34px_rgba(9,17,23,.3)] transition-[transform,opacity,background-color,color,border-color] duration-700 ease-[cubic-bezier(.16,1,.3,1)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--item-accent)] sm:size-[68px] ${
-        isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+        isOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
       } ${
         isActive
           ? 'border-transparent bg-[var(--item-accent)]'
